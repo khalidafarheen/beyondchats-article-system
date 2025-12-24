@@ -22,7 +22,7 @@ function App() {
       setArticles(response.data);
     } catch (error) {
       console.error('Error fetching articles:', error);
-      setError('Failed to fetch articles. Make sure the API server is running on port 8000.');
+      setError('Failed to connect to the API server. Please ensure the backend is running on port 8000.');
     } finally {
       setLoading(false);
     }
@@ -41,7 +41,8 @@ function App() {
     return (
       <div className="loading-container">
         <div className="loading-spinner"></div>
-        <p>Loading articles...</p>
+        <h2>Loading Articles</h2>
+        <p>Please wait while we fetch your content...</p>
       </div>
     );
   }
@@ -49,11 +50,12 @@ function App() {
   if (error) {
     return (
       <div className="error-container">
-        <div className="error-message">
-          <h2>⚠️ Connection Error</h2>
+        <div className="error-card">
+          <div className="error-icon">⚠</div>
+          <h2>Connection Error</h2>
           <p>{error}</p>
           <button onClick={fetchArticles} className="retry-button">
-            Retry
+            Try Again
           </button>
         </div>
       </div>
@@ -64,55 +66,62 @@ function App() {
     <div className="App">
       <header className="header">
         <div className="header-content">
-          <h1>🚀 BeyondChats Article Manager</h1>
-          <p className="subtitle">AI-powered article enhancement and management system</p>
+          <div className="brand">
+            <h1>BeyondChats</h1>
+            <span className="brand-subtitle">Article Management System</span>
+          </div>
+          <p className="description">AI-powered content enhancement and intelligent article management</p>
         </div>
         
-        <div className="stats-bar">
-          <div className="stat">
-            <span className="stat-number">{articles.length}</span>
-            <span className="stat-label">Total Articles</span>
+        <div className="stats-dashboard">
+          <div className="stat-card">
+            <div className="stat-number">{articles.length}</div>
+            <div className="stat-label">Total Articles</div>
           </div>
-          <div className="stat">
-            <span className="stat-number">{originalCount}</span>
-            <span className="stat-label">Original</span>
+          <div className="stat-card">
+            <div className="stat-number">{originalCount}</div>
+            <div className="stat-label">Original Content</div>
           </div>
-          <div className="stat">
-            <span className="stat-number">{enhancedCount}</span>
-            <span className="stat-label">Enhanced</span>
+          <div className="stat-card enhanced">
+            <div className="stat-number">{enhancedCount}</div>
+            <div className="stat-label">AI Enhanced</div>
           </div>
         </div>
 
-        <div className="filter-buttons">
+        <div className="filter-controls">
           <button 
             className={`filter-btn ${filter === 'all' ? 'active' : ''}`}
             onClick={() => setFilter('all')}
           >
-            All Articles ({articles.length})
+            <span className="filter-count">{articles.length}</span>
+            All Articles
           </button>
           <button 
             className={`filter-btn ${filter === 'original' ? 'active' : ''}`}
             onClick={() => setFilter('original')}
           >
-            Original ({originalCount})
+            <span className="filter-count">{originalCount}</span>
+            Original
           </button>
           <button 
-            className={`filter-btn ${filter === 'enhanced' ? 'active' : ''}`}
+            className={`filter-btn enhanced-filter ${filter === 'enhanced' ? 'active' : ''}`}
             onClick={() => setFilter('enhanced')}
           >
-            Enhanced ({enhancedCount})
+            <span className="filter-count">{enhancedCount}</span>
+            AI Enhanced
           </button>
         </div>
       </header>
 
-      <main className="main">
+      <main className="main-content">
         {filteredArticles.length === 0 ? (
-          <div className="no-articles">
-            <h3>No articles found</h3>
+          <div className="empty-state">
+            <div className="empty-icon">📄</div>
+            <h3>No Articles Found</h3>
             <p>
-              {filter === 'original' && 'No original articles available.'}
-              {filter === 'enhanced' && 'No enhanced articles yet. Run the Node.js enhancer to create some!'}
-              {filter === 'all' && 'No articles available. Make sure the API server is running.'}
+              {filter === 'original' && 'No original articles available. All content has been enhanced by AI.'}
+              {filter === 'enhanced' && 'No enhanced articles yet. Run the AI enhancement process to create some.'}
+              {filter === 'all' && 'No articles available. Please check your API connection.'}
             </p>
           </div>
         ) : (
@@ -125,7 +134,14 @@ function App() {
       </main>
 
       <footer className="footer">
-        <p>Built with React • Powered by BeyondChats API • Enhanced with AI</p>
+        <div className="footer-content">
+          <p>Powered by BeyondChats AI • Enhanced with Machine Learning • Built with React</p>
+          <div className="tech-stack">
+            <span className="tech-badge">React</span>
+            <span className="tech-badge">Python API</span>
+            <span className="tech-badge">AI Enhancement</span>
+          </div>
+        </div>
       </footer>
     </div>
   );
@@ -138,89 +154,103 @@ function ArticleCard({ article }) {
     return new Date(dateString).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'short',
-      day: 'numeric'
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
     });
   };
 
   const getPreviewContent = (content) => {
     if (!content) return '';
-    return content.length > 300 ? content.substring(0, 300) + '...' : content;
+    return content.length > 250 ? content.substring(0, 250) + '...' : content;
+  };
+
+  const getWordCount = (content) => {
+    return content ? content.split(' ').length : 0;
   };
 
   return (
-    <div className={`article-card ${article.is_updated ? 'enhanced' : 'original'}`}>
+    <article className={`article-card ${article.is_updated ? 'enhanced' : 'original'}`}>
       <div className="article-header">
-        <h2 className="article-title">{article.title}</h2>
-        <div className="article-badges">
-          <span className={`badge ${article.is_updated ? 'enhanced' : 'original'}`}>
-            {article.is_updated ? '✨ Enhanced' : '📝 Original'}
+        <div className="article-meta-top">
+          <span className={`status-badge ${article.is_updated ? 'enhanced' : 'original'}`}>
+            {article.is_updated ? 'AI Enhanced' : 'Original'}
           </span>
+          <span className="article-id">ID: {article.id}</span>
+        </div>
+        <h2 className="article-title">{article.title}</h2>
+        <div className="article-stats">
+          <span className="word-count">{getWordCount(article.content)} words</span>
+          <span className="char-count">{article.content?.length || 0} characters</span>
         </div>
       </div>
       
-      <div className="article-content">
-        <div className="content-text">
+      <div className="article-body">
+        <div className="content-preview">
           {expanded ? (
-            <div dangerouslySetInnerHTML={{ 
-              __html: article.content.replace(/\n/g, '<br/>') 
-            }} />
+            <div className="full-content">
+              {article.content.split('\n').map((paragraph, index) => (
+                <p key={index} className={paragraph.startsWith('##') ? 'section-header' : ''}>
+                  {paragraph}
+                </p>
+              ))}
+            </div>
           ) : (
-            <p>{getPreviewContent(article.content)}</p>
+            <p className="preview-text">{getPreviewContent(article.content)}</p>
           )}
         </div>
         
-        {article.content && article.content.length > 300 && (
+        {article.content && article.content.length > 250 && (
           <button 
-            className="expand-btn"
+            className="expand-toggle"
             onClick={() => setExpanded(!expanded)}
           >
-            {expanded ? '📖 Show Less' : '📚 Read More'}
+            {expanded ? 'Show Less' : 'Read Full Article'}
+            <span className="toggle-icon">{expanded ? '↑' : '↓'}</span>
           </button>
         )}
       </div>
 
-      {article.url && (
-        <div className="article-meta">
+      <div className="article-footer">
+        {article.url && (
           <a 
             href={article.url} 
             target="_blank" 
             rel="noopener noreferrer"
             className="source-link"
           >
-            🔗 View Original Source
+            View Original Source
+            <span className="external-icon">↗</span>
           </a>
-        </div>
-      )}
+        )}
 
-      {article.article_references && (
-        <div className="references">
-          <h4>📚 References:</h4>
-          <div className="references-content">
-            {article.article_references.split('\n').map((ref, index) => (
-              <div key={index} className="reference-item">
-                {ref}
-              </div>
-            ))}
+        {article.article_references && (
+          <div className="references-section">
+            <h4 className="references-title">References & Sources</h4>
+            <div className="references-list">
+              {article.article_references.split('\n').map((ref, index) => (
+                <div key={index} className="reference-item">
+                  {ref.trim()}
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      <div className="article-footer">
-        <div className="article-dates">
-          <span className="date-item">
-            📅 Created: {formatDate(article.created_at)}
-          </span>
+        <div className="timestamp-info">
+          <div className="timestamp">
+            <span className="label">Created:</span>
+            <span className="date">{formatDate(article.created_at)}</span>
+          </div>
           {article.updated_at !== article.created_at && (
-            <span className="date-item">
-              🔄 Updated: {formatDate(article.updated_at)}
-            </span>
+            <div className="timestamp">
+              <span className="label">Enhanced:</span>
+              <span className="date">{formatDate(article.updated_at)}</span>
+            </div>
           )}
         </div>
-        <div className="article-id">
-          ID: {article.id}
-        </div>
       </div>
-    </div>
+    </article>
   );
 }
 
