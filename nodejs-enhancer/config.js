@@ -1,6 +1,6 @@
 module.exports = {
-    // Add your OpenAI API key here
-    OPENAI_API_KEY: process.env.OPENAI_API_KEY || 'your-openai-api-key-here',
+    // Google Gemini API key
+    GEMINI_API_KEY: 'AIzaSyDGOeivIHcB9MrQcPsH_cIlZoqowG2bWw8',
     
     // API configuration
     API_URL: 'http://localhost:8000',
@@ -13,9 +13,8 @@ module.exports = {
     SCRAPING_TIMEOUT: 10000, // ms
     MAX_CONTENT_LENGTH: 2000, // characters
     
-    // LLM configuration
-    LLM_MODEL: 'gpt-3.5-turbo',
-    MAX_TOKENS: 1500,
+    // Gemini configuration
+    GEMINI_MODEL: 'gemini-pro',
     
     // User agents for web scraping
     USER_AGENTS: [

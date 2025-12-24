@@ -1,7 +1,7 @@
 {
   "name": "beyondchats-article-enhancer",
   "version": "1.0.0",
-  "description": "AI-powered article enhancement using Google search and LLM",
+  "description": "AI-powered article enhancement using Google search and Gemini LLM",
   "main": "enhancer.js",
   "scripts": {
     "start": "node enhancer.js",
@@ -11,9 +11,9 @@
     "axios": "^1.6.0",
     "cheerio": "^1.0.0-rc.12",
     "puppeteer": "^21.0.0",
-    "openai": "^4.0.0"
+    "@google/generative-ai": "^0.2.1"
   },
-  "keywords": ["ai", "article", "enhancement", "scraping", "llm"],
+  "keywords": ["ai", "article", "enhancement", "scraping", "gemini"],
   "author": "BeyondChats Team",
   "license": "MIT"
 }

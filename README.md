@@ -30,7 +30,7 @@ A complete article management system that scrapes BeyondChats blog articles, enh
 ### Phase 2: AI Enhancement ✅
 - **Google Search**: Finds competing articles on the same topic
 - **Content Scraping**: Extracts content from competitor websites
-- **LLM Integration**: Uses OpenAI to enhance articles
+- **Gemini AI Integration**: Uses Google's Gemini Pro for article enhancement
 - **Reference Citations**: Automatically adds source references
 - **API Integration**: Updates articles via REST endpoints
 
@@ -45,7 +45,7 @@ A complete article management system that scrapes BeyondChats blog articles, enh
 ### Prerequisites
 - Python 3.7+
 - Node.js 16+
-- OpenAI API Key (for LLM enhancement)
+- Google Gemini API Key (free tier available)
 
 ### Installation
 
@@ -75,7 +75,7 @@ npm start
 ```bash
 cd nodejs-enhancer
 npm install
-# Add your OpenAI API key to config
+# Gemini API key is already configured
 node enhancer.js
 ```
 
@@ -129,11 +129,13 @@ beyondchats-article-system/
 
 ## ⚙️ Configuration
 
-### OpenAI API Key
-Edit `nodejs-enhancer/config.js`:
+### Google Gemini API Key
+The Gemini API key is already configured in `nodejs-enhancer/config.js`. The free tier provides generous usage limits for testing and development.
+
+If you need to change it, edit `nodejs-enhancer/config.js`:
 ```javascript
 module.exports = {
-    OPENAI_API_KEY: 'your-openai-api-key-here',
+    GEMINI_API_KEY: 'your-gemini-api-key-here',
     API_URL: 'http://localhost:8000'
 };
 ```

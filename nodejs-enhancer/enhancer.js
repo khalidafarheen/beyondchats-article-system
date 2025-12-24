@@ -1,14 +1,13 @@
 const axios = require('axios');
 const cheerio = require('cheerio');
 const puppeteer = require('puppeteer');
-const { OpenAI } = require('openai');
+const { GoogleGenerativeAI } = require('@google/generative-ai');
 const config = require('./config');
 
 class ArticleEnhancer {
     constructor() {
-        this.openai = new OpenAI({
-            apiKey: config.OPENAI_API_KEY
-        });
+        this.genAI = new GoogleGenerativeAI(config.GEMINI_API_KEY);
+        this.model = this.genAI.getGenerativeModel({ model: config.GEMINI_MODEL });
     }
 
     async fetchLatestArticle() {
@@ -172,7 +171,7 @@ class ArticleEnhancer {
     }
 
     async enhanceWithLLM(originalArticle, referenceArticles) {
-        console.log('🤖 Enhancing article with AI...');
+        console.log('🤖 Enhancing article with Google Gemini AI...');
         
         try {
             const prompt = `
@@ -200,17 +199,13 @@ Instructions:
 Return only the enhanced article content with improved formatting and structure.
 `;
 
-            const response = await this.openai.chat.completions.create({
-                model: config.LLM_MODEL,
-                messages: [{ role: "user", content: prompt }],
-                max_tokens: config.MAX_TOKENS,
-                temperature: 0.7
-            });
-
-            const enhancedContent = response.choices[0].message.content;
+            const result = await this.model.generateContent(prompt);
+            const response = await result.response;
+            const enhancedContent = response.text();
+            
             const references = referenceArticles.map(ref => `- ${ref.title}: ${ref.url}`).join('\n');
             
-            console.log('✅ Article enhanced successfully with AI');
+            console.log('✅ Article enhanced successfully with Gemini AI');
             
             return {
                 content: enhancedContent + '\n\n## References\n' + references,
@@ -218,7 +213,7 @@ Return only the enhanced article content with improved formatting and structure.
             };
             
         } catch (error) {
-            console.error('❌ LLM enhancement failed:', error.message);
+            console.error('❌ Gemini AI enhancement failed:', error.message);
             
             // Fallback enhancement
             console.log('🔄 Using fallback enhancement...');
