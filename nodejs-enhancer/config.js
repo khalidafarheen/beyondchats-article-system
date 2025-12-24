@@ -14,7 +14,7 @@ module.exports = {
     MAX_CONTENT_LENGTH: 2000, // characters
     
     // Gemini configuration
-    GEMINI_MODEL: 'gemini-pro',
+    GEMINI_MODEL: 'gemini-1.5-flash',
     
     // User agents for web scraping
     USER_AGENTS: [
