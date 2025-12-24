@@ -1,0 +1,19 @@
+{
+  "name": "beyondchats-article-enhancer",
+  "version": "1.0.0",
+  "description": "AI-powered article enhancement using Google search and LLM",
+  "main": "enhancer.js",
+  "scripts": {
+    "start": "node enhancer.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "cheerio": "^1.0.0-rc.12",
+    "puppeteer": "^21.0.0",
+    "openai": "^4.0.0"
+  },
+  "keywords": ["ai", "article", "enhancement", "scraping", "llm"],
+  "author": "BeyondChats Team",
+  "license": "MIT"
+}
